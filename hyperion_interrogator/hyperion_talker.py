@@ -160,6 +160,17 @@ class HyperionPublisher( Node ):
         # if
 
         self.get_logger().info( f"Loaded FBG Needle: {str( self.fbgneedle )}" )
+        
+        self.get_logger().info(f"Loaded needle path: {fbgneedle_path}")
+        self.get_logger().info(f"Resolved needle path: {self.fbgneedle_path}")
+        self.get_logger().info(f"Needle class: {type(self.fbgneedle).__name__}")
+        self.get_logger().info(f"num_channels = {self.fbgneedle.num_channels}")
+        self.get_logger().info(f"num_activeAreas = {self.fbgneedle.num_activeAreas}")
+        self.get_logger().info(f"len(ref_wavelengths) = {len(self.fbgneedle.ref_wavelengths)}")
+        self.get_logger().info(f"ref_wavelengths = {self.fbgneedle.ref_wavelengths}")
+        self.get_logger().info(f"assignments_ch = {self.fbgneedle.assignments_ch()}")
+        self.get_logger().info(f"len(assignments_ch) = {len(self.fbgneedle.assignments_ch())}")
+        
         if np.any( self.fbgneedle.ref_wavelengths < 0 ):
             return
 
